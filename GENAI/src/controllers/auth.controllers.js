@@ -82,7 +82,6 @@ if(!isPasswordValid){
         message:"Invalid credentials"
       })
 }
-  
   const token = jwt.sign(
     {
       id: user._id,

@@ -6,13 +6,16 @@ import { useAuth } from "../hooks/useAuth";
 const login = () => {
   const navigate = useNavigate();
   const { loading, handleLogin } = useAuth();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    handleLogin({ email, password });
+    await handleLogin({ email, password });
+    navigate("/");
   };
+
   if (loading) {
     return (
       <main>
