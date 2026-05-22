@@ -34,7 +34,7 @@ export async function login({email, password}) {
 
 export async function logout() {
   try {
-    const response = await api.post("/api/auth/logoutUser");
+    const response = await api.get("/api/auth/logoutUser");
     return response.data;
   } catch (err) {
     console.log(err);
@@ -43,7 +43,7 @@ export async function logout() {
 
 export async function getme() {
   try {
-    const response = await api.post("/api/auth/get-me");
+    const response = await api.get("/api/auth/get-me");
     return response.data;
   } catch (err) {
     console.log(err);

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { createContext, useState } from "react";
 import { getme } from "./services/auth.api";
 
@@ -8,17 +7,34 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const getAndSetUser=async()=>{
-      const data=await getme()
-      setUser(data.user)
-      setLoading(false)
-    }
+  // useEffect(() => {
+  //   const getAndSetUser = async () => {
+  //     const data = await getme();
+  //     console.log(data);
+  //     setUser(data.user);
+  //     setLoading(false);
+  //   };
 
-    getAndSetUser()
-   
-  }, [])
-  
+  //   getAndSetUser();
+  // }, []);
+
+//   useEffect(() => {
+//   const getAndSetUser = async () => {
+//     try {
+//       const data = await getme();
+
+//       console.log(data);
+
+//       setUser(data.user);
+//     } catch (err) {
+//       console.log(err);
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
+
+//   getAndSetUser();
+// }, []);
 
   return (
     <AuthContext.Provider value={{ user, setUser, loading, setLoading }}>
