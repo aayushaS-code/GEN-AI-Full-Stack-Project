@@ -1,5 +1,6 @@
 const express = require("express");
 const authRouter = require("./routes/auth.routes");
+const interviewRouter = require("./routes/interview.route");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
 
@@ -15,5 +16,6 @@ app.use(
 );
 
 app.use("/api/auth", authRouter);
+app.use("/api/interview", interviewRouter);
 
 module.exports = app;
