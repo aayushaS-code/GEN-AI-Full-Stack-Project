@@ -39,23 +39,23 @@ export const useAuth = () => {
     }
   };
 
-  useEffect(() => {
-  const getAndSetUser = async () => {
-    try {
-      const data = await getme();
+//   useEffect(() => {
+//   const getAndSetUser = async () => {
+//     try {
+//       const data = await getme();
 
-      console.log(data);
+//       console.log(data);
 
-      setUser(data.user);
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
-  };
+//       setUser(data.user);
+//     } catch (err) {
+//       console.log(err);
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
 
-  getAndSetUser();
-}, []);
+//   getAndSetUser();
+// }, []);
   
   return { user, loading, handleLogin, handleLogout, handleRegister };
 };

@@ -8,13 +8,13 @@ const mongoose = require("mongoose");
  * matchScore:Number
  *
  * Technical questions:[{
- *                       questions:"",
+ *                       question:"",
  *                       intention:"",
  *                        answer:""
  *                      }]
  *
  * Behavioural questions:[{
- *                       questions:"",
+ *                       question:"",
  *                       intention:"",
  *                        answer:""
  *                      }]
@@ -36,15 +36,15 @@ const mongoose = require("mongoose");
 
 const technicalQuestionSchema = new mongoose.Schema(
   {
-    questions: {
+    question: {
       type: String,
       required: [true, "Technical question is required"],
     },
-    intentions: {
+    intention: {
       type: String,
       required: [true, "Intentions are required"],
     },
-    answers: {
+    answer: {
       type: String,
       required: [true, "answers are required"],
     },
@@ -56,15 +56,15 @@ const technicalQuestionSchema = new mongoose.Schema(
 
 const behavioralQuestionSchema = new mongoose.Schema(
   {
-    questions: {
+    question: {
       type: String,
       required: [true, "Technical question is required"],
     },
-    intentions: {
+    intention: {
       type: String,
       required: [true, "Intentions are required"],
     },
-    answers: {
+    answer: {
       type: String,
       required: [true, "answers are required"],
     },
@@ -94,7 +94,7 @@ const skillGapSchema = new mongoose.Schema(
 const preparationPlanSchema = new mongoose.Schema(
   {
     day: {
-      type: String,
+      type: Number,
       required: [true, "Day is required"],
     },
     focus: {
